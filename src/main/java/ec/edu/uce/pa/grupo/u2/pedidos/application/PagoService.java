@@ -34,6 +34,8 @@ public class PagoService {
         this.pagoRepository.delete(id);
     }
 
+    //JPQL
+
     public Optional<Pago> buscarPorTurno(String turno){
         return this.pagoRepository.readByRow(turno);
     }
@@ -41,5 +43,16 @@ public class PagoService {
     public List<Pago> buscarTodoTurno(){
         return this.pagoRepository.readByRowAll();
     }
+
+    //Native
+
+    public Optional<Pago> buscarPorTurnoNative(String turno){
+        return this.pagoRepository.readByRowNative(turno);
+    }
+
+    public List<Pago> buscarTodoTurnoNative(){
+        return this.pagoRepository.readByRowAllNative();
+    }
+
 
 }

@@ -34,6 +34,7 @@ public class ProductoService {
         this.productoRepository.delete(id);
     }
 
+    //JPQL
     public Optional<Producto> buscarPorCaja(String caja){
         return this.productoRepository.readByBox(caja);
     }
@@ -41,5 +42,15 @@ public class ProductoService {
     public List<Producto> buscarTodosCaja(){
         return this.productoRepository.readAllBox();
     }
+
+    //Native
+    public Optional<Producto> buscarPorCajaNtive(String caja){
+        return this.productoRepository.readByBoxNative(caja);
+    }
+
+    public List<Producto> buscarTodosCajaNative(){
+        return this.productoRepository.readAllBoxNative();
+    }
+
 
 }

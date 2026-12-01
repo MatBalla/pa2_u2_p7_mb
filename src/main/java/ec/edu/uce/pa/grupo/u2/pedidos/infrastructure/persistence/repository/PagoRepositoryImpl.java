@@ -8,6 +8,7 @@ import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.PagoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped 
@@ -56,6 +57,19 @@ public class PagoRepositoryImpl implements PagoRepository{
     @Override
     public List<Pago> readByRowAll() {
         TypedQuery<Pago> query = this.entityManager.createQuery("SELECT p FROM Pago p", Pago.class);
+        return query.getResultList();
+    }
+
+    @Override
+    public Optional<Pago> readByRowNative(String turno) {
+        Query query = this.entityManager.createNativeQuery("SELECT * FROM pagos p WHERE p.pago_turno = :turnoVariable", Pago.class);
+        query.setParameter("turnoVariable", turno);
+        return Optional.ofNullable((Pago)query.getSingleResult());
+    }
+
+    @Override
+    public List<Pago> readByRowAllNative() {
+        Query query = this.entityManager.createNativeQuery("SELECT * FROM pagos", Pago.class);
         return query.getResultList();
     }
 

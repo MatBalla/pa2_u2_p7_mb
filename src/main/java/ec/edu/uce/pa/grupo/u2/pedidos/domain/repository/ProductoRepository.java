@@ -22,4 +22,9 @@ public interface ProductoRepository {
     //JPQL
     public Optional<Producto> readByBox(String caja);
     public List<Producto> readAllBox();
+
+    //Native
+    public Optional<Producto> readByBoxNative(String caja);
+    public List<Producto> readAllBoxNative();
+
 }

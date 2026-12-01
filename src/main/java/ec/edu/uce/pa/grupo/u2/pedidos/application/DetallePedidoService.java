@@ -43,4 +43,13 @@ public class DetallePedidoService {
         return this.detallePedidoRepository.readAllLotes();
     }
 
+    //Native
+    public Optional<DetallePedido> buscarPorLoteNative(String lote){
+        return this.detallePedidoRepository.readByLoteNative(lote);
+    }
+
+    public List<DetallePedido> buscarTodosLotesNative(){
+        return this.detallePedidoRepository.readAllLotesNative();
+    }
+
 }

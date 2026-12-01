@@ -22,4 +22,8 @@ public interface ClienteRepository {
     public Optional<Cliente> readByIdentification(String cedula);
     public List<Cliente> readAll();
 
+    //Native
+    public Optional<Cliente> readyByIdentificationNative(String cedula);
+    public List<Cliente> readAllIdentificationsNative();
+
 }

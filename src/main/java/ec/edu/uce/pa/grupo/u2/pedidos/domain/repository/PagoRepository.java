@@ -21,4 +21,8 @@ public interface PagoRepository {
     //JPQL
     public Optional<Pago> readByRow(String turno);
     public List<Pago> readByRowAll();
+
+    //Native
+    public Optional<Pago> readByRowNative(String turno);
+    public List<Pago> readByRowAllNative();
 }

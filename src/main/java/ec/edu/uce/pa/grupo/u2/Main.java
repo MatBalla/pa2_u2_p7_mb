@@ -45,20 +45,6 @@ public class Main implements QuarkusApplication{
         System.out.println("Quarkus creado");
         //Pedidos
 /*
-        //READ(buscar)
-        Optional<Pedido> pedido = this.pedidoService.buscarPorId(5);
-        if(pedido.isPresent()){
-            System.out.println("Pedido encontrado por número:" + pedido.get());
-            //Dentro de aqui se hacen las operaciones crud
-            //this.pedidoService.eliminar(6); //eliminar por id
-            
-            //Actualizar un dato
-            //Pedido pedidoEncontrado = pedido.get();
-            //pedidoEncontrado.setNumero("5");
-            //this.pedidoService.actualizar(pedidoEncontrado);
-        }else{
-            System.out.println("Pedido no enconrtado por número");
-        }
         
         //READ BY NUMBER
         Optional<Pedido> pedidoByNumber = this.pedidoService.buscarPorNumero("5");
@@ -74,19 +60,10 @@ public class Main implements QuarkusApplication{
  */
 
         //Clientes
- /*
-        //Agregar cliente
-        Cliente cliente = new Cliente();
-        cliente.setNombre("Pedro");
-        cliente.setTelefono("0932424242");
-        cliente.setCorreo("pedro@gmail.com");
-        cliente.setDireccion("Valle de los Chillos");
-        cliente.setCedula("13");
-
-        this.clienteService.guardar(cliente);
  
+ /*
         //Leer cedula
-        Optional<Cliente> cliente = this.clienteService.buscarCedula("13");
+        Optional<Cliente> cliente = this.clienteService.buscarCedulaNative("13");
         if(cliente.isPresent()){
             System.out.println("Cliente encontrado por su cédula: "+ cliente.get());
         }else{
@@ -94,74 +71,49 @@ public class Main implements QuarkusApplication{
         }
 
         //Leer todos
-        List<Cliente> clienteT = this.clienteService.buscarTodo();
+        List<Cliente> clienteT = this.clienteService.buscarTodoNative();
         System.out.println(clienteT.toString());
- */
+*/
 
         //Detalle Pedido
-/* 
-        DetallePedido detallePedido = new DetallePedido();
-        detallePedido.setCantidad(15);
-        detallePedido.setCiudad("Guasmo");
-        detallePedido.setPais("Guayaquil");
-        detallePedido.setPrecioUnitario(34.0);
-        detallePedido.setLote("25");
+/*
 
-        this.detallePedidoService.guardar(detallePedido);
-
-        Optional<DetallePedido> detallePedido = this.detallePedidoService.buscarPorLote("24");
+        Optional<DetallePedido> detallePedido = this.detallePedidoService.buscarPorLoteNative("24");
         if(detallePedido.isPresent()){
             System.out.println("El detalle del pedido ha sido encontrado por su lote: "+ detallePedido.get());
         }else{
             System.out.println("No se ha podido encontrar el Detalle Pedido por su lote");
         }
 
-        List<DetallePedido> detallePedidoTodo = this.detallePedidoService.buscarTodosLotes();
+        List<DetallePedido> detallePedidoTodo = this.detallePedidoService.buscarTodosLotesNative();
         System.out.println(detallePedidoTodo.toString());
-*/
+ */
 
         //Pago
 /*
-        Pago pago = new Pago();
-        pago.setEstado("Deuda");
-        pago.setFechaPago("03/12/2026");
-        pago.setMetodoPago("No-definido");
-        pago.setMonto(121.0);
-        pago.setTurno("101");
-        this.pagoService.guardar(pago);
- 
-        Optional<Pago> pago = this.pagoService.buscarPorTurno("101");
+        Optional<Pago> pago = this.pagoService.buscarPorTurnoNative("101");
         if(pago.isPresent()){
             System.out.println("Se ha encontrado el pago por su turno: "+pago.get());
         }else{
             System.err.println("No se ha encontrado el pago por su turno");
         }
 
-        List<Pago> pagoT = this.pagoService.buscarTodoTurno();
+        List<Pago> pagoT = this.pagoService.buscarTodoTurnoNative();
         System.out.println(pagoT.toString());
-*/
-
-        //Producto
-/*
-        Producto producto = new Producto();
-        producto.setCantidad(53);
-        producto.setNombre("Vans Old");
-        producto.setPrecio(150.0);
-        producto.setDescripcion("Zapatillas para skate y calle");
-        producto.setCaja("20");
-        this.productoService.guardar(producto);
  */
 
-        Optional<Producto> producto = this.productoService.buscarPorCaja("15");
+        //Producto
+
+        Optional<Producto> producto = this.productoService.buscarPorCajaNtive("15");
         if(producto.isPresent()){
             System.out.println("Se ha encontrado el producto por su caja: "+ producto.get());
         }else{
             System.out.println("No se jha podido encontrar el producto por su caja ");
         }
 
-        List<Producto> productoT = this.productoService.buscarTodosCaja();
+        List<Producto> productoT = this.productoService.buscarTodosCajaNative();
         System.out.println(productoT.toString());
-
+ 
 
         return 0;
     }

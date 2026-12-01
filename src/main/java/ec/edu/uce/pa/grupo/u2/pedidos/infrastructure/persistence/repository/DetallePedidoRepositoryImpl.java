@@ -9,6 +9,7 @@ import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.DetallePedidoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped 
@@ -59,6 +60,21 @@ public class DetallePedidoRepositoryImpl implements  DetallePedidoRepository{
     @Override
     public List<DetallePedido> readAllLotes() {
         TypedQuery<DetallePedido> query = this.entityManager.createQuery("SELECT dp FROM DetallePedido dp", DetallePedido.class);
+        return query.getResultList();
+    }
+
+    //Native
+
+    @Override
+    public Optional<DetallePedido> readByLoteNative(String lote) {
+        Query query = this.entityManager.createNativeQuery("SELECT * FROM detalle_pedidos dp WHERE dp.dtll_lote = :loteVariable", DetallePedido.class);
+        query.setParameter("loteVariable", lote);
+        return Optional.ofNullable((DetallePedido)query.getSingleResult());
+    }
+
+    @Override
+    public List<DetallePedido> readAllLotesNative() {
+        Query query = this.entityManager.createNativeQuery("SELECT * FROM detalle_pedidos", DetallePedido.class);
         return query.getResultList();
     }
 

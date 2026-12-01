@@ -34,12 +34,23 @@ public class ClienteService {
         this.clienteRepository.delete(id);
     }
 
+    //JPQL
     public Optional<Cliente> buscarCedula(String cedula){
         return this.clienteRepository.readByIdentification(cedula);
     }
 
     public List<Cliente> buscarTodo(){
         return this.clienteRepository.readAll();
+    }
+
+    //Native
+
+    public Optional<Cliente> buscarCedulaNative(String cedula){
+        return this.clienteRepository.readyByIdentificationNative(cedula);
+    }
+
+    public List<Cliente> buscarTodoNative(){
+        return this.clienteRepository.readAllIdentificationsNative();
     }
 
 }

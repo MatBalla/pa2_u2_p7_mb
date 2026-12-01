@@ -22,4 +22,8 @@ public interface DetallePedidoRepository {
     public Optional<DetallePedido> readByLote(String lote);
     public List<DetallePedido> readAllLotes();
 
+    //Native
+    public Optional<DetallePedido> readByLoteNative(String lote);
+    public List<DetallePedido> readAllLotesNative();
+
 }

@@ -3,12 +3,14 @@ package ec.edu.uce.pa.grupo.u2.pedidos.infrastructure.persistence.repository;
 import java.util.List;
 import java.util.Optional;
 
+
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Cliente;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Pedido;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.ClienteRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped 
@@ -59,6 +61,20 @@ public class ClienteRepositoryImpl implements ClienteRepository{
     @Override
     public List<Cliente> readAll() {
         TypedQuery<Cliente> query = this.entityManager.createQuery("SELECT c FROM Cliente c", Cliente.class);
+        return query.getResultList();
+    }
+
+    //Native
+    @Override
+    public Optional<Cliente> readyByIdentificationNative(String cedula) {
+        Query query = this.entityManager.createNativeQuery("SELECT * FROM Clientes c WHERE c.cli_cedula = :cedulaVariable", Cliente.class);
+        query.setParameter("cedulaVariable", cedula);
+        return Optional.ofNullable((Cliente)query.getSingleResult());
+    }
+
+    @Override
+    public List<Cliente> readAllIdentificationsNative() {
+        Query query = this.entityManager.createNativeQuery("SELECT * FROM Clientes", Cliente.class);
         return query.getResultList();
     }
 

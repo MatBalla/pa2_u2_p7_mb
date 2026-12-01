@@ -9,6 +9,7 @@ import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.ProductoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped 
@@ -47,6 +48,7 @@ public class ProductoRepositoryImpl implements ProductoRepository{
         this.entityManager.remove(producto); // remove = eliminar un registro en la base de datos por su ID
 
     }
+    //JPQL
 
     @Override
     public Optional<Producto> readByBox(String caja) {
@@ -58,6 +60,20 @@ public class ProductoRepositoryImpl implements ProductoRepository{
     @Override
     public List<Producto> readAllBox() {
         TypedQuery<Producto> query = this.entityManager.createQuery("SELECT pr FROM Producto pr", Producto.class);
+        return query.getResultList();
+    }
+
+    //Native
+    @Override
+    public Optional<Producto> readByBoxNative(String caja) {
+        Query query = this.entityManager.createNativeQuery("SELECT * FROM productos p WHERE p.prod_caja = :cajaVariable", Producto.class);
+        query.setParameter("cajaVariable", caja);
+        return Optional.ofNullable((Producto)query.getSingleResult());
+    }
+
+    @Override
+    public List<Producto> readAllBoxNative() {
+        Query query = this.entityManager.createNativeQuery("SELECT * FROM productos", Producto.class);
         return query.getResultList();
     }
 
