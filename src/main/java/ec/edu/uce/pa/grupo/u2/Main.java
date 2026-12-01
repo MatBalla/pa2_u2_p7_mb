@@ -24,49 +24,21 @@ public class Main implements QuarkusApplication{
     public int run(String... args) throws Exception {
         System.out.println("Quarkus creado");
 
-        
-        
 
-        //READ(buscar)
-        Optional<Pedido> pedido = this.pedidoService.buscarPorId(5);
-        if(pedido.isPresent()){
-            System.out.println("Pedido encontrado por número:" + pedido.get());
-            //Dentro de aqui se hacen las operaciones crud
-            //this.pedidoService.eliminar(6); //eliminar por id
-            
-            //Actualizar un dato
-            //Pedido pedidoEncontrado = pedido.get();
-            //pedidoEncontrado.setNumero("5");
-            //this.pedidoService.actualizar(pedidoEncontrado);
-        }else{
-            System.out.println("Pedido no enconrtado por número");
-        }
-        
-        //READ BY NUMBER
-        Optional<Pedido> pedidoByNumber = this.pedidoService.buscarPorNumero("5");
+        Optional<Pedido> pedidoByNumber = this.pedidoService.buscarPorNumeroNamed("5");
         if(pedidoByNumber.isPresent()){
             System.out.println("Pedido encontrado por número:" + pedidoByNumber.get());
         }else{
             System.out.println("Pedido no enconrtado por número");
         }
 
-        //READ ALL
-        List<Pedido> pedidoTotal = this.pedidoService.todo();
-        System.out.println(pedidoTotal.toString());
 
-
-        //READ BY NUMBER -> NATIVE
-        Optional<Pedido> pedidoNumberN = this.pedidoService.readNativeNumber("5");
-        if(pedidoNumberN.isPresent()){
-            System.out.println("Pedido nativo encontrado por número:" + pedidoNumberN.get());
+        Optional<Pedido> pedidoByProduct = this.pedidoService.buscarPorProductoNamed("3");
+        if(pedidoByProduct.isPresent()){
+            System.out.println("Pedido encontrado por número:" + pedidoByProduct.get());
         }else{
             System.out.println("Pedido no enconrtado por número");
         }
-
-
-        //READ ALL -> NATIVE
-        List<Pedido> pedidoN = this.pedidoService.readNativeAll();
-        System.out.println(pedidoN.toString());
 
 
         

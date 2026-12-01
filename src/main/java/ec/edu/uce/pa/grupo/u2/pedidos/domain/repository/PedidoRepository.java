@@ -30,6 +30,11 @@ public interface PedidoRepository {
 
     public List<Pedido> readNativeAll();
 
+    //Named
+    public Optional<Pedido> readNativeNumberNamed(String numero);
+
+    public Optional<Pedido> readByProductNamed(String producto);
+
     
 
 

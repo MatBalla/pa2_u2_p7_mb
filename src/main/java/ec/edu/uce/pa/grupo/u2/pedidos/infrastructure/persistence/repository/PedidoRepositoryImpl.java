@@ -49,6 +49,8 @@ public class PedidoRepositoryImpl implements PedidoRepository {
 
     }
 
+    //JPQL
+
      @Override
     public Optional<Pedido> readByNumber(String numero) {
         //Consulta jpql
@@ -57,9 +59,11 @@ public class PedidoRepositoryImpl implements PedidoRepository {
         //setParameter(nombre_variable, valorVariable);
         //permite reeemplazar en mi jpql una variable que he declarado por una variable que he declarado en el método
         query.setParameter("numeroVariable", numero);
-        //return query.getSingleResult();
-        //return query.getResultList().stream().findFirst();
-        return Optional.ofNullable(query.getSingleResult());
+        Pedido pedido = null;
+        if(!query.getResultList().isEmpty()){
+            pedido = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(pedido);
     }
 
     @Override
@@ -70,6 +74,7 @@ public class PedidoRepositoryImpl implements PedidoRepository {
         return query.getResultList();
     }
 
+    //Native
     @Override
     public Optional<Pedido> readNativeNumber(String numero) {
         //Query se usa porque no se sabe con que se va a trabajkar
@@ -85,5 +90,29 @@ public class PedidoRepositoryImpl implements PedidoRepository {
         //devuelve todo
         return Mquery.getResultList();
     }
+
+    @Override
+    public Optional<Pedido> readNativeNumberNamed(String numero) {
+        TypedQuery<Pedido> miQuery = this.entityManager.createNamedQuery("Pedido.buscarPorNumero", Pedido.class);
+        miQuery.setParameter("numero", numero);
+        Pedido pedido = null;
+        if(!miQuery.getResultList().isEmpty()){
+            pedido = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(pedido);
+    
+    }
+
+    @Override
+    public Optional<Pedido> readByProductNamed(String producto) {
+        TypedQuery<Pedido> miQuery = this.entityManager.createNamedQuery("Pedido.buscarPorProducto", Pedido.class);
+        miQuery.setParameter("producto", producto);
+        Pedido pedido = null;
+        if(!miQuery.getResultList().isEmpty()){
+            pedido = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(pedido);
+    }
+
 
 }
