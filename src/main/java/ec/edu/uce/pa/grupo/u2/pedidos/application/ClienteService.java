@@ -1,5 +1,8 @@
 package ec.edu.uce.pa.grupo.u2.pedidos.application;
 
+import java.util.List;
+import java.util.Optional;
+
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Cliente;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Pedido;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.ClienteRepository;
@@ -19,7 +22,7 @@ public class ClienteService {
         this.clienteRepository.create(cliente);
     }
 
-    public Pedido buscarPorId(Integer id){
+    public Cliente buscarPorId(Integer id){
         return this.clienteRepository.read(id);
     }
 
@@ -29,6 +32,14 @@ public class ClienteService {
 
     public void eliminar(Integer id){
         this.clienteRepository.delete(id);
+    }
+
+    public Optional<Cliente> buscarCedula(String cedula){
+        return this.clienteRepository.readByIdentification(cedula);
+    }
+
+    public List<Cliente> buscarTodo(){
+        return this.clienteRepository.readAll();
     }
 
 }

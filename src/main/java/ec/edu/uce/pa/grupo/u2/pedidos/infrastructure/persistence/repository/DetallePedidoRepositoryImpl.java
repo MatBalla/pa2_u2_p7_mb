@@ -1,11 +1,15 @@
 package ec.edu.uce.pa.grupo.u2.pedidos.infrastructure.persistence.repository;
 
+import java.util.List;
+import java.util.Optional;
+
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.DetallePedido;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Pedido;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.DetallePedidoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped 
 public class DetallePedidoRepositoryImpl implements  DetallePedidoRepository{
@@ -21,10 +25,10 @@ public class DetallePedidoRepositoryImpl implements  DetallePedidoRepository{
     }
 
     //Read por id
-    public Pedido read(Integer id) {
+    public DetallePedido read(Integer id) {
         // Implementación de la lógica para leer un pedido por su ID desde la base de datos
         
-        return this.entityManager.find(Pedido.class, id); // find = buscar un registro en la base de datos por su ID
+        return this.entityManager.find(DetallePedido.class, id); // find = buscar un registro en la base de datos por su ID
     }
 
     //Update
@@ -39,9 +43,23 @@ public class DetallePedidoRepositoryImpl implements  DetallePedidoRepository{
     public void delete(Integer id) {
         // Implementación de la lógica para eliminar un pedido por su ID desde la base de datos
         
-        Pedido pedido = this.read(id); //se llama al metodom read para obtener el pedido a eliminar
-        this.entityManager.remove(pedido); // remove = eliminar un registro en la base de datos por su ID
+        DetallePedido detallePedido = this.read(id); //se llama al metodom read para obtener el pedido a eliminar
+        this.entityManager.remove(detallePedido); // remove = eliminar un registro en la base de datos por su ID
 
+    }
+
+    //JPQL
+    @Override
+    public Optional<DetallePedido> readByLote(String lote) {
+        TypedQuery<DetallePedido> query = this.entityManager.createQuery("SELECT dp FROM DetallePedido dp WHERE dp.lote = :loteVariable", DetallePedido.class);
+        query.setParameter("loteVariable", lote);
+        return Optional.ofNullable(query.getSingleResult());
+    }
+
+    @Override
+    public List<DetallePedido> readAllLotes() {
+        TypedQuery<DetallePedido> query = this.entityManager.createQuery("SELECT dp FROM DetallePedido dp", DetallePedido.class);
+        return query.getResultList();
     }
 
 }

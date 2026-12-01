@@ -1,11 +1,14 @@
 package ec.edu.uce.pa.grupo.u2.pedidos.infrastructure.persistence.repository;
 
+import java.util.List;
+import java.util.Optional;
+
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Pago;
-import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Pedido;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.PagoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped 
 public class PagoRepositoryImpl implements PagoRepository{
@@ -20,10 +23,10 @@ public class PagoRepositoryImpl implements PagoRepository{
     }
 
     //Read por id
-    public Pedido read(Integer id) {
+    public Pago read(Integer id) {
         // Implementación de la lógica para leer un pedido por su ID desde la base de datos
         
-        return this.entityManager.find(Pedido.class, id); // find = buscar un registro en la base de datos por su ID
+        return this.entityManager.find(Pago.class, id); // find = buscar un registro en la base de datos por su ID
     }
 
     //Update
@@ -38,9 +41,22 @@ public class PagoRepositoryImpl implements PagoRepository{
     public void delete(Integer id) {
         // Implementación de la lógica para eliminar un pedido por su ID desde la base de datos
         
-        Pedido pedido = this.read(id); //se llama al metodom read para obtener el pedido a eliminar
-        this.entityManager.remove(pedido); // remove = eliminar un registro en la base de datos por su ID
+        Pago pago = this.read(id); //se llama al metodom read para obtener el pedido a eliminar
+        this.entityManager.remove(pago); // remove = eliminar un registro en la base de datos por su ID
 
+    }
+
+    @Override
+    public Optional<Pago> readByRow(String turno) {
+        TypedQuery<Pago> query = this.entityManager.createQuery("SELECT p FROM Pago p WHERE p.turno = :turnoVariable", Pago.class);
+        query.setParameter("turnoVariable", turno);
+        return Optional.ofNullable(query.getSingleResult());
+    }
+
+    @Override
+    public List<Pago> readByRowAll() {
+        TypedQuery<Pago> query = this.entityManager.createQuery("SELECT p FROM Pago p", Pago.class);
+        return query.getResultList();
     }
 
 }

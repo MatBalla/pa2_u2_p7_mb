@@ -9,7 +9,7 @@ import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
 @Entity 
-@Table (name = "pago")
+@Table (name = "pagos")
 public class Pago {
 
     @Id //Primary key para el id
@@ -30,6 +30,8 @@ public class Pago {
     @Column (name = "pago_fecha_pago")
     private String fechaPago;
 
+    @Column (name = "pago_turno")
+    private String turno;
 
     public Pago(){
         
@@ -66,6 +68,20 @@ public class Pago {
 
     public void setFechaPago(String fechaPago) {
         this.fechaPago = fechaPago;
+    }
+    
+    public String getTurno() {
+        return turno;
+    }
+
+    public void setTurno(String turno) {
+        this.turno = turno;
+    }
+
+    @Override
+    public String toString() {
+        return "Pago [id=" + id + ", metodoPago=" + metodoPago + ", monto=" + monto + ", estado=" + estado
+                + ", fechaPago=" + fechaPago + ", turno=" + turno + "]";
     }
 
 

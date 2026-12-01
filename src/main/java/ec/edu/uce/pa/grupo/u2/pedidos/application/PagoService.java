@@ -1,5 +1,8 @@
 package ec.edu.uce.pa.grupo.u2.pedidos.application;
 
+import java.util.List;
+import java.util.Optional;
+
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Pago;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Pedido;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.PagoRepository;
@@ -19,7 +22,7 @@ public class PagoService {
         this.pagoRepository.create(pago);
     }
 
-    public Pedido buscarPorId(Integer id){
+    public Pago buscarPorId(Integer id){
         return this.pagoRepository.read(id);
     }
 
@@ -29,6 +32,14 @@ public class PagoService {
 
     public void eliminar(Integer id){
         this.pagoRepository.delete(id);
+    }
+
+    public Optional<Pago> buscarPorTurno(String turno){
+        return this.pagoRepository.readByRow(turno);
+    }
+
+    public List<Pago> buscarTodoTurno(){
+        return this.pagoRepository.readByRowAll();
     }
 
 }

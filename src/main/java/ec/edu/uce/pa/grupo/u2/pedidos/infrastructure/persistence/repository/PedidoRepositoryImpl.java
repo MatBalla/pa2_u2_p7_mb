@@ -49,26 +49,23 @@ public class PedidoRepositoryImpl implements PedidoRepository {
 
     }
 
+    //JPQL 
      @Override
     public Optional<Pedido> readByNumber(String numero) {
-        //Consulta jpql
-        //createQuery(Consulta, Objeto)
+        //Clases y variables
         TypedQuery<Pedido> query = this.entityManager.createQuery("SELECT p FROM Pedido p WHERE p.numero = :numeroVariable", Pedido.class);
-        //setParameter(nombre_variable, valorVariable);
-        //permite reeemplazar en mi jpql una variable que he declarado por una variable que he declarado en el método
         query.setParameter("numeroVariable", numero);
-        //return query.getSingleResult();
-        //return query.getResultList().stream().findFirst();
         return Optional.ofNullable(query.getSingleResult());
     }
 
     @Override
     public List<Pedido> readAll() {
         TypedQuery<Pedido> query = this.entityManager.createQuery("SELECT p FROM Pedido p", Pedido.class);
-
-        //devuelve todo
         return query.getResultList();
     }
+
+
+    //Native
 
     @Override
     public Optional<Pedido> readNativeNumber(String numero) {
@@ -85,5 +82,5 @@ public class PedidoRepositoryImpl implements PedidoRepository {
         //devuelve todo
         return Mquery.getResultList();
     }
-
+ 
 }

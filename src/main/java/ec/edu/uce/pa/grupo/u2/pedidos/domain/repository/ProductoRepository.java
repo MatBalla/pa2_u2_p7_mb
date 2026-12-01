@@ -1,5 +1,8 @@
 package ec.edu.uce.pa.grupo.u2.pedidos.domain.repository;
 
+import java.util.List;
+import java.util.Optional;
+
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Pedido;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Producto;
 
@@ -8,11 +11,15 @@ public interface ProductoRepository {
     public void create(Producto producto);
 
     //Read por id
-    public Pedido read(Integer id);
+    public Producto read(Integer id);
 
     //Update
     public void update(Producto producto);
 
     //Delete
     public void delete(Integer id);
+
+    //JPQL
+    public Optional<Producto> readByBox(String caja);
+    public List<Producto> readAllBox();
 }

@@ -1,5 +1,8 @@
 package ec.edu.uce.pa.grupo.u2.pedidos.application;
 
+import java.util.List;
+import java.util.Optional;
+
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.DetallePedido;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Pedido;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.DetallePedidoRepository;
@@ -19,7 +22,7 @@ public class DetallePedidoService {
         this.detallePedidoRepository.create(detallePedido);
     }
 
-    public Pedido buscarPorId(Integer id){
+    public DetallePedido buscarPorId(Integer id){
         return this.detallePedidoRepository.read(id);
     }
 
@@ -29,6 +32,15 @@ public class DetallePedidoService {
 
     public void eliminar(Integer id){
         this.detallePedidoRepository.delete(id);
+    }
+
+    //JPQL
+    public Optional<DetallePedido> buscarPorLote(String lote){
+        return this.detallePedidoRepository.readByLote(lote);
+    }
+
+    public List<DetallePedido> buscarTodosLotes(){
+        return this.detallePedidoRepository.readAllLotes();
     }
 
 }

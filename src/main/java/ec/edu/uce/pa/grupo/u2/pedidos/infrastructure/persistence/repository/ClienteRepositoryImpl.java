@@ -1,11 +1,15 @@
 package ec.edu.uce.pa.grupo.u2.pedidos.infrastructure.persistence.repository;
 
+import java.util.List;
+import java.util.Optional;
+
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Cliente;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Pedido;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.ClienteRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped 
 public class ClienteRepositoryImpl implements ClienteRepository{
@@ -21,10 +25,10 @@ public class ClienteRepositoryImpl implements ClienteRepository{
     }
 
     //Read por id
-    public Pedido read(Integer id) {
+    public Cliente read(Integer id) {
         // Implementación de la lógica para leer un pedido por su ID desde la base de datos
         
-        return this.entityManager.find(Pedido.class, id); // find = buscar un registro en la base de datos por su ID
+        return this.entityManager.find(Cliente.class, id); // find = buscar un registro en la base de datos por su ID
     }
 
     //Update
@@ -39,9 +43,23 @@ public class ClienteRepositoryImpl implements ClienteRepository{
     public void delete(Integer id) {
         // Implementación de la lógica para eliminar un pedido por su ID desde la base de datos
         
-        Pedido pedido = this.read(id); //se llama al metodom read para obtener el pedido a eliminar
-        this.entityManager.remove(pedido); // remove = eliminar un registro en la base de datos por su ID
+        Cliente cliente = this.read(id); //se llama al metodom read para obtener el pedido a eliminar
+        this.entityManager.remove(cliente); // remove = eliminar un registro en la base de datos por su ID
 
+    }
+
+    //JPQL
+    @Override
+    public Optional<Cliente> readByIdentification(String cedula) {
+        TypedQuery<Cliente> query = this.entityManager.createQuery("SELECT c FROM Cliente c WHERE c.cedula = :cedula", Cliente.class);
+        query.setParameter("cedula", cedula);
+        return Optional.ofNullable(query.getSingleResult());
+    }
+
+    @Override
+    public List<Cliente> readAll() {
+        TypedQuery<Cliente> query = this.entityManager.createQuery("SELECT c FROM Cliente c", Cliente.class);
+        return query.getResultList();
     }
 
 }

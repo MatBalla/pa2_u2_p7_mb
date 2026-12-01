@@ -1,11 +1,15 @@
 package ec.edu.uce.pa.grupo.u2.pedidos.infrastructure.persistence.repository;
 
+import java.util.List;
+import java.util.Optional;
+
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Pedido;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Producto;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.ProductoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped 
 public class ProductoRepositoryImpl implements ProductoRepository{
@@ -21,10 +25,10 @@ public class ProductoRepositoryImpl implements ProductoRepository{
     }
 
     //Read por id
-    public Pedido read(Integer id) {
+    public Producto read(Integer id) {
         // Implementación de la lógica para leer un pedido por su ID desde la base de datos
         
-        return this.entityManager.find(Pedido.class, id); // find = buscar un registro en la base de datos por su ID
+        return this.entityManager.find(Producto.class, id); // find = buscar un registro en la base de datos por su ID
     }
 
     //Update
@@ -39,9 +43,22 @@ public class ProductoRepositoryImpl implements ProductoRepository{
     public void delete(Integer id) {
         // Implementación de la lógica para eliminar un pedido por su ID desde la base de datos
         
-        Pedido pedido = this.read(id); //se llama al metodom read para obtener el pedido a eliminar
-        this.entityManager.remove(pedido); // remove = eliminar un registro en la base de datos por su ID
+        Producto producto = this.read(id); //se llama al metodom read para obtener el pedido a eliminar
+        this.entityManager.remove(producto); // remove = eliminar un registro en la base de datos por su ID
 
+    }
+
+    @Override
+    public Optional<Producto> readByBox(String caja) {
+        TypedQuery<Producto> query = this.entityManager.createQuery("SELECT pr FROM Producto pr WHERE pr.caja = :cajaVariable", Producto.class);
+        query.setParameter("cajaVariable", caja);
+        return Optional.ofNullable(query.getSingleResult());
+    }
+
+    @Override
+    public List<Producto> readAllBox() {
+        TypedQuery<Producto> query = this.entityManager.createQuery("SELECT pr FROM Producto pr", Producto.class);
+        return query.getResultList();
     }
 
 }

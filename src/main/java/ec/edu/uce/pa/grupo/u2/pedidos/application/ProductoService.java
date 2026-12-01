@@ -1,5 +1,8 @@
 package ec.edu.uce.pa.grupo.u2.pedidos.application;
 
+import java.util.List;
+import java.util.Optional;
+
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Pedido;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Producto;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.PedidoRepository;
@@ -19,7 +22,7 @@ public class ProductoService {
         this.productoRepository.create(producto);
     }
 
-    public Pedido buscarPorId(Integer id){
+    public Producto buscarPorId(Integer id){
         return this.productoRepository.read(id);
     }
 
@@ -29,6 +32,14 @@ public class ProductoService {
 
     public void eliminar(Integer id){
         this.productoRepository.delete(id);
+    }
+
+    public Optional<Producto> buscarPorCaja(String caja){
+        return this.productoRepository.readByBox(caja);
+    }
+
+    public List<Producto> buscarTodosCaja(){
+        return this.productoRepository.readAllBox();
     }
 
 }

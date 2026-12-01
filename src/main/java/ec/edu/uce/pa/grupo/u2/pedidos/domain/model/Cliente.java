@@ -9,7 +9,7 @@ import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
 @Entity 
-@Table (name = "cliente")
+@Table (name = "clientes")
 public class Cliente {
 
     @Id //Primary key para el id
@@ -30,7 +30,11 @@ public class Cliente {
     @Column (name = "cli_direccion")
     private String direccion;
 
-    
+    @Column (name = "cli_cedula")
+    private String cedula;
+
+
+
     public Cliente (){
 
     }
@@ -66,6 +70,20 @@ public class Cliente {
     }
     public void setDireccion(String direccion) {
         this.direccion = direccion;
+    }
+
+    public String getCedula() {
+        return cedula;
+    }
+
+    public void setCedula(String cedula) {
+        this.cedula = cedula;
+    }
+
+    @Override
+    public String toString() {
+        return "Cliente [id=" + id + ", nombre=" + nombre + ", correo=" + correo + ", telefono=" + telefono
+                + ", direccion=" + direccion + ", cedula=" + cedula + "]";
     }
 
 }

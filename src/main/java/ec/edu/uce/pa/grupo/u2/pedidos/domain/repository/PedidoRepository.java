@@ -15,19 +15,19 @@ public interface PedidoRepository {
     //Read por id
     public Optional<Pedido> read(Integer id);
 
-    public Optional<Pedido> readByNumber(String numero);
-
-    public List<Pedido> readAll();
-
     //Update
     public void update(Pedido pedido);
 
     //Delete
     public void delete(Integer id);
 
+
+    //JPQL
+    public Optional<Pedido> readByNumber(String numero);
+    public List<Pedido> readAll();
+
     //Native
     public Optional<Pedido> readNativeNumber(String numero);
-
     public List<Pedido> readNativeAll();
 
     

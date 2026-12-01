@@ -9,26 +9,30 @@ import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
 @Entity 
-@Table (name = "producto")
+@Table (name = "productos")
 public class Producto {
     
     @Id //Primary key para el id
     @SequenceGenerator (name="producto_seq", sequenceName = "producto_seq_db", allocationSize = 1)
     @GeneratedValue (strategy = GenerationType.SEQUENCE, generator = "producto_seq") //generar el id de manera automatica
-    @Column (name = "producto_id")//nombre de la columna de la bdd
+    @Column (name = "prod_id")//nombre de la columna de la bdd
     private Integer id;
 
-    @Column (name ="producto_nombre")
+    @Column (name ="prod_nombre")
     private String nombre;
 
-    @Column (name = "producto_descripcion")
+    @Column (name = "prod_descripcion")
     private String descripcion;
 
-    @Column (name = "producto_precio")
+    @Column (name = "prod_precio")
     private Double precio;
 
-    @Column (name = "producto_cantidad")
+    @Column (name = "prod_cantidad")
     private Integer cantidad;
+
+    @Column (name = "prod_caja")
+    private String caja;
+
 
     public Producto(){
 
@@ -66,6 +70,26 @@ public class Producto {
     public void setCantidad(Integer cantidad) {
         this.cantidad = cantidad;
     }
+
+    public String getCaja() {
+        return caja;
+    }
+
+
+
+    public void setCaja(String caja) {
+        this.caja = caja;
+    }
+
+
+
+    @Override
+    public String toString() {
+        return "Producto [id=" + id + ", nombre=" + nombre + ", descripcion=" + descripcion + ", precio=" + precio
+                + ", cantidad=" + cantidad + ", caja=" + caja + "]";
+    }
+
+    
 
     
 

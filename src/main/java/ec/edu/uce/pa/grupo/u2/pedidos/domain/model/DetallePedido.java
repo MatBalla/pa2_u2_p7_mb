@@ -9,7 +9,7 @@ import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
 @Entity 
-@Table (name = "detalle_pedido")
+@Table (name = "detalle_pedidos")
 public class DetallePedido {
 
     @Id //Primary key para el id
@@ -30,6 +30,8 @@ public class DetallePedido {
     @Column (name = "dtll_ciudad")
     private String ciudad;
 
+    @Column (name = "dtll_lote")
+    private String lote;
 
     public DetallePedido(){
         
@@ -69,6 +71,22 @@ public class DetallePedido {
     public void setCiudad(String ciudad) {
         this.ciudad = ciudad;
     }
+
+     public String getLote() {
+        return lote;
+    }
+
+    public void setLote(String lote) {
+        this.lote = lote;
+    }
+
+    @Override
+    public String toString() {
+        return "DetallePedido [id=" + id + ", cantidad=" + cantidad + ", precioUnitario=" + precioUnitario + ", pais="
+                + pais + ", ciudad=" + ciudad + ", lote=" + lote + "]";
+    }
+
+    
 
 
 
