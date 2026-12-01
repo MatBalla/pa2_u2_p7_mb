@@ -104,4 +104,30 @@ public class DetallePedidoRepositoryImpl implements  DetallePedidoRepository{
         return Optional.ofNullable(detallePedido);
     }
 
+    //NamedNative
+    //@NamedQuery (name="DetallePedido.buscarPorLoteNamedNative", query="SELECT * FROM pedidos p WHERE p.dtll_lote = :lote", resultClass = DetallePedido.class),
+    
+    @Override
+    public Optional<DetallePedido> readByLoteNamedNative(String lote) {
+        TypedQuery<DetallePedido> query = this.entityManager.createNamedQuery("DetallePedido.buscarPorLoteNamedNative", DetallePedido.class);
+        query.setParameter("lote", lote);
+        DetallePedido detallePedido = null;
+        if(!query.getResultList().isEmpty()){
+            detallePedido = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(detallePedido);
+    }
+
+    //@NamedQuery (name="DetallePedido.buscarPorCiudadNamedNative", query="SELECT * FROM pedidos p WHERE p.dtll_ciudad = :ciudad", resultClass = DetallePedido.class)
+    @Override
+    public Optional<DetallePedido> readByCityNamedNative(String ciudad) {
+        TypedQuery<DetallePedido> query = this.entityManager.createNamedQuery("DetallePedido.buscarPorCiudadNamedNative", DetallePedido.class);
+        query.setParameter("ciudad", ciudad);
+        DetallePedido detallePedido = null;
+        if(!query.getResultList().isEmpty()){
+            detallePedido = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(detallePedido);
+    }
+
 }

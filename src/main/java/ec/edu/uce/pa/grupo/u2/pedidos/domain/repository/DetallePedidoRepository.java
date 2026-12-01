@@ -30,4 +30,10 @@ public interface DetallePedidoRepository {
     public Optional<DetallePedido> readByLoteNamed(String lote);
     public Optional<DetallePedido> readByCityNamed(String ciudad);
 
+    //NamedNative
+    public Optional<DetallePedido> readByLoteNamedNative(String lote);
+    public Optional<DetallePedido> readByCityNamedNative(String ciudad);
+
+
+
 }

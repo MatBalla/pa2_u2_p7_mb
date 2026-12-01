@@ -61,5 +61,14 @@ public class DetallePedidoService {
         return this.detallePedidoRepository.readByCityNamed(ciudad);
     }
 
+    //NamedNative
+    public Optional<DetallePedido> buscarPorLoteNamedNative(String lote){
+        return this.detallePedidoRepository.readByLoteNamedNative(lote);
+    }
+
+    public Optional<DetallePedido> buscarPorCiudadNamedNative(String ciudad){
+        return this.detallePedidoRepository.readByCityNamedNative(ciudad);
+    }
+
 
 }

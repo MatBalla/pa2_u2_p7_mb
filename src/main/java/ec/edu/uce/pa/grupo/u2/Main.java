@@ -48,32 +48,31 @@ public class Main implements QuarkusApplication{
 
         //Pedidos
 /*
-        Optional<Pedido> pedidoByNumber = this.pedidoService.buscarPorNumeroNamed("2");
-        if(pedidoByNumber.isPresent()){
-            System.out.println("Pedido encontrado por número:" + pedidoByNumber.get());
+        Optional<Pedido> pedidoByNumberNative = this.pedidoService.buscarPorNumeroNamedNative("1");
+        if(pedidoByNumberNative.isPresent()){
+            System.out.println("Pedido encontrado por número:" + pedidoByNumberNative.get());
         }else{
             System.out.println("Pedido no enconrtado por número");
         }
 
 
-        Optional<Pedido> pedidoByProduct = this.pedidoService.buscarPorProductoNamed("Laptop");
-        if(pedidoByProduct.isPresent()){
-            System.out.println("Pedido encontrado por producto:" + pedidoByProduct.get());
+        Optional<Pedido> pedidoByProductNative = this.pedidoService.buscarPorProductoNamedNative("Laptop");
+        if(pedidoByProductNative.isPresent()){
+            System.out.println("Pedido encontrado por producto:" + pedidoByNumberNative.get());
         }else{
             System.out.println("Pedido no enconrtado por producto");
         }
-*/
-
+ */
         //Clientes
 /*
-        Optional<Cliente> clienteCedula = this.clienteService.buscarCedulaNamed("12");
+        Optional<Cliente> clienteCedula = this.clienteService.buscarCedulaNamedNative("12");
         if(clienteCedula.isPresent()){
             System.out.println("Cliente encontrado por su cedula: " + clienteCedula.get());
         }else{
             System.out.println("Cliente no encontrado por su cedula");
         }
 
-        Optional<Cliente> clienteCorreo = this.clienteService.buscarCorreoNamed("pedro@gmail.com");
+        Optional<Cliente> clienteCorreo = this.clienteService.buscarCorreoNamedNative("pedro@gmail.com");
         if(clienteCorreo.isPresent()){
             System.out.println("Cliente encontrado por su correo: "+ clienteCedula.get());
         }else{
@@ -83,53 +82,54 @@ public class Main implements QuarkusApplication{
 
         //Detalle Pedido
 /*
-        Optional<DetallePedido> detallePedidoC = this.detallePedidoService.buscarPorCiudadNamed("Quito");
+        Optional<DetallePedido> detallePedidoC = this.detallePedidoService.buscarPorCiudadNamedNative("Quito");
         if(detallePedidoC.isPresent()){
             System.out.println("Se ha encontrado el Detalle Pedido por ciudad: "+ detallePedidoC.get());
         }else{
             System.out.println("No se ha podido encontrar el Detalle Pedido por ciudad");
         }
 
-        Optional<DetallePedido> detallePedidoL = this.detallePedidoService.buscarPorLoteNamed("25");
+        Optional<DetallePedido> detallePedidoL = this.detallePedidoService.buscarPorLoteNamedNative("25");
         if(detallePedidoL.isPresent()){
             System.out.println("El Detalle Pedido se ha encontrado por el lote: "+ detallePedidoL.get());
         }else{
             System.out.println("El Detalle Pedido no se ha encontrado por el lote");
         }
- */
+*/
 
         //Pago
 /*
-        Optional<Pago> pagoT = this.pagoService.buscarPorTurno("100");
+        Optional<Pago> pagoT = this.pagoService.buscarPorTurnoNamedNative("100");
         if(pagoT.isPresent()){
             System.out.println("Se ha encontrado el Pago por turno: "+ pagoT.get());
         }else{
             System.out.println("No se ha encontrado el Pago por turno");
         }
 
-        Optional<Pago> pagoE = this.pagoService.buscarPorEstadoNamed("Pagado");
+        Optional<Pago> pagoE = this.pagoService.buscarPorEstadoNamedNative("Pagado");
         if(pagoE.isPresent()){
             System.out.println("Se ha encontrado el Pago por estado: "+ pagoE.get());
         }else{
             System.out.println("No se ha encontrado el Pago por estado");
         }
- */
+*/
 
         //Producto
-        Optional<Producto> productoC = this.productoService.buscarPorCajaNamed("20");
+
+        Optional<Producto> productoC = this.productoService.buscarPorCajaNamedNative("20");
         if(productoC.isPresent()){
             System.out.println("El producto se encontro por la caja: "+ productoC.get());
         }else{
             System.out.println("El producto no se encontro por la caja");
         }
 
-        Optional<Producto> productoN = this.productoService.buscarPorNombreNamed("Vans Old");
+        Optional<Producto> productoN = this.productoService.buscarPorNombreNamedNative("Vans Old");
         if(productoN.isPresent()){
             System.out.println("El prodcuto se ha encontrado por su nombre: "+ productoN.get());
         }else{
             System.out.println("El prodcuto no se ha encontrado por su nombre");
         }
-
+ 
         return 0;
     }
 

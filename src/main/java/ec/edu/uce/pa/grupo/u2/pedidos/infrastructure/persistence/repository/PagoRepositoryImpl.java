@@ -99,4 +99,30 @@ public class PagoRepositoryImpl implements PagoRepository{
 
     }
 
+    //NamedNative
+    //@NamedNativeQuery (name="Pago.buscarPorTurnoNamedNative", query="SELECT p FROM pagos p WHERE p.pago_turno = :turno", resultClass = Pago.class),
+    
+    @Override
+    public Optional<Pago> readByRowNamedNative(String turno) {
+        TypedQuery<Pago> query = this.entityManager.createNamedQuery("Pago.buscarPorTurnoNamedNative", Pago.class);
+        query.setParameter("turno", turno);
+        Pago pago = null;
+        if(!query.getResultList().isEmpty()){
+            pago = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(pago);
+    }
+
+    //@NamedNativeQuery (name="Pago.buscarPorEstadoNamedNative", query="SELECT p FROM pagos p WHERE p.pago_estado = :estado", resultClass = Pago.class)
+    @Override
+    public Optional<Pago> readByStateNamedNative(String estado) {
+        TypedQuery<Pago> query = this.entityManager.createNamedQuery("Pago.buscarPorEstadoNamedNative", Pago.class);
+        query.setParameter("estado", estado);
+        Pago pago = null;
+        if(!query.getResultList().isEmpty()){
+            pago = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(pago);
+    }
+
 }

@@ -54,13 +54,21 @@ public class ClienteService {
     }
 
     //Named
-
     public Optional<Cliente> buscarCedulaNamed(String cedula){
         return this.clienteRepository.readyByIdentificationNamed(cedula);
     }
 
     public Optional<Cliente> buscarCorreoNamed(String correo){
         return this.clienteRepository.readyByEmailNamed(correo);
+    }
+
+    //NamedNative
+    public Optional<Cliente> buscarCedulaNamedNative(String cedula){
+        return this.clienteRepository.readyByIdentificationNamedNative(cedula);
+    }
+
+    public Optional<Cliente> buscarCorreoNamedNative(String correo){
+        return this.clienteRepository.readyByEmailNamedNative(correo);
     }
 
 }

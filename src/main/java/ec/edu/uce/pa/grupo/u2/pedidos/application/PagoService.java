@@ -63,5 +63,14 @@ public class PagoService {
         return this.pagoRepository.readByStateNamed(estado);
     }
 
+    //NamedNative
+    public Optional<Pago> buscarPorTurnoNamedNative(String turno){
+        return this.pagoRepository.readByRowNamedNative(turno);
+    }
+
+    public Optional<Pago> buscarPorEstadoNamedNative(String estado){
+        return this.pagoRepository.readByStateNamedNative(estado);
+    }
+
 
 }

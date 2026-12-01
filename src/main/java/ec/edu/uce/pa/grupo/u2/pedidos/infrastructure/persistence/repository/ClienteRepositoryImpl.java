@@ -103,4 +103,31 @@ public class ClienteRepositoryImpl implements ClienteRepository{
         return Optional.ofNullable(cliente);
     }
 
+    //NamedNative
+    //@NamedNativeQuery (name="Cliente.buscarPorCedulaNamedNative", query="SELECT c FROM clientes c WHERE c.cedula = :cedula ", resultClass = Cliente.class),
+    
+    @Override
+    public Optional<Cliente> readyByIdentificationNamedNative(String cedula) {
+            TypedQuery<Cliente> query = this.entityManager.createNamedQuery("Cliente.buscarPorCedulaNamedNative", Cliente.class);
+            query.setParameter("cedula", cedula);
+            Cliente cliente = null;
+            if(!query.getResultList().isEmpty()){
+                cliente = query.getResultList().get(0);
+            }
+            return Optional.ofNullable(cliente);
+    }
+
+    //@NamedNativeQuery (name="Cliente.buscarPorCorreoNamedNative", query="SELECT c FROM clientes c WHERE c.correo = :correo", resultClass = Cliente.class)
+
+    @Override
+    public Optional<Cliente> readyByEmailNamedNative(String correo) {
+        TypedQuery<Cliente> query= this.entityManager.createNamedQuery("Cliente.buscarPorCorreoNamedNative", Cliente.class);
+        query.setParameter("correo", correo);
+        Cliente cliente = null;
+            if(!query.getResultList().isEmpty()){
+                cliente = query.getResultList().get(0);
+            }
+            return Optional.ofNullable(cliente);
+    }
+
 }

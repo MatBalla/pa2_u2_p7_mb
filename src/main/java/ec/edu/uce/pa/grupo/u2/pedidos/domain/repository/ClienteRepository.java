@@ -30,4 +30,8 @@ public interface ClienteRepository {
     public Optional<Cliente> readyByIdentificationNamed(String cedula);
     public Optional<Cliente> readyByEmailNamed(String correo);
 
+    //NamedNative
+    public Optional<Cliente> readyByIdentificationNamedNative(String cedula);
+    public Optional<Cliente> readyByEmailNamedNative(String correo);
+
 }
