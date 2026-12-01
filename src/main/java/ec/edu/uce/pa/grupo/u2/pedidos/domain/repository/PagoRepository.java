@@ -25,4 +25,8 @@ public interface PagoRepository {
     //Native
     public Optional<Pago> readByRowNative(String turno);
     public List<Pago> readByRowAllNative();
+
+    //Named
+    public Optional<Pago> readByRowNamed(String turno);
+    public Optional<Pago> readByStateNamed(String estado);
 }

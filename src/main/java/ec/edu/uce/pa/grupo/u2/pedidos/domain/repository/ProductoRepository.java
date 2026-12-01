@@ -27,4 +27,8 @@ public interface ProductoRepository {
     public Optional<Producto> readByBoxNative(String caja);
     public List<Producto> readAllBoxNative();
 
+    //Named
+    public Optional<Producto> readByBoxNamed(String caja);
+    public Optional<Producto> readByNameNamed(String nombre);
+
 }

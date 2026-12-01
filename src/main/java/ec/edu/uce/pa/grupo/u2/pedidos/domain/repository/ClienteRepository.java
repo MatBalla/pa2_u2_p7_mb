@@ -26,4 +26,8 @@ public interface ClienteRepository {
     public Optional<Cliente> readyByIdentificationNative(String cedula);
     public List<Cliente> readAllIdentificationsNative();
 
+    //Named
+    public Optional<Cliente> readyByIdentificationNamed(String cedula);
+    public Optional<Cliente> readyByEmailNamed(String correo);
+
 }

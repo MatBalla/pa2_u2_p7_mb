@@ -53,5 +53,15 @@ public class ClienteService {
         return this.clienteRepository.readAllIdentificationsNative();
     }
 
+    //Named
+
+    public Optional<Cliente> buscarCedulaNamed(String cedula){
+        return this.clienteRepository.readyByIdentificationNamed(cedula);
+    }
+
+    public Optional<Cliente> buscarCorreoNamed(String correo){
+        return this.clienteRepository.readyByEmailNamed(correo);
+    }
+
 }
 

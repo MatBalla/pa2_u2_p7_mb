@@ -52,5 +52,14 @@ public class ProductoService {
         return this.productoRepository.readAllBoxNative();
     }
 
+    //Named
+    public Optional<Producto> buscarPorCajaNamed(String caja){
+        return this.productoRepository.readByBoxNamed(caja);
+    }
+
+    public Optional<Producto> buscarPorNombreNamed(String nombre){
+        return this.productoRepository.readByNameNamed(nombre);
+    }
+
 
 }

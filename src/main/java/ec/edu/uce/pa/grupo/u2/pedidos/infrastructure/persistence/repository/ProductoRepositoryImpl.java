@@ -77,4 +77,29 @@ public class ProductoRepositoryImpl implements ProductoRepository{
         return query.getResultList();
     }
 
+    //Named
+    //@NamedQuery (name="Producto.buscarPorCaja", query="SELECT p FROM Producto p WHERE p.caja = :caja"),
+    @Override
+    public Optional<Producto> readByBoxNamed(String caja) {
+        TypedQuery<Producto> query = this.entityManager.createNamedQuery("Producto.buscarPorCaja", Producto.class);
+        query.setParameter("caja", caja);
+        Producto producto = null;
+        if(!query.getResultList().isEmpty()){
+            producto = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(producto);
+    }
+
+    //@NamedQuery (name="Producto.buscarPorNombre", query="SELECT p FROM Producto P WHERE p.nombre = :nombre")
+    @Override
+    public Optional<Producto> readByNameNamed(String nombre) {
+        TypedQuery<Producto> query = this.entityManager.createNamedQuery("Producto.buscarPorNombre", Producto.class);
+        query.setParameter("nombre", nombre);
+        Producto producto = null;
+        if(!query.getResultList().isEmpty()){
+            producto = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(producto);
+    }
+
 }
