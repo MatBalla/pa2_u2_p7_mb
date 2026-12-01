@@ -91,6 +91,7 @@ public class PedidoRepositoryImpl implements PedidoRepository {
         return Mquery.getResultList();
     }
 
+    //Named
     @Override
     public Optional<Pedido> readNativeNumberNamed(String numero) {
         TypedQuery<Pedido> miQuery = this.entityManager.createNamedQuery("Pedido.buscarPorNumero", Pedido.class);
@@ -113,6 +114,32 @@ public class PedidoRepositoryImpl implements PedidoRepository {
         }
         return Optional.ofNullable(pedido);
     }
+
+    //NamedNative
+    @Override
+    public Optional<Pedido> readNativeNumberNamedNative(String numero) {
+        TypedQuery<Pedido> miQuery = this.entityManager.createNamedQuery("Pedido.buscarPorNumeroNamedNative", Pedido.class);
+        miQuery.setParameter("numero", numero);
+        Pedido pedido = null;
+        if(!miQuery.getResultList().isEmpty()){
+            pedido = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(pedido);
+        
+    }
+
+    @Override
+    public Optional<Pedido> readNativeProductNamedNative(String producto) {
+        TypedQuery<Pedido> miQuery = this.entityManager.createNamedQuery("Pedido.buscarPorProductoNamedNative", Pedido.class);
+        miQuery.setParameter("producto", producto);
+        Pedido pedido = null;
+        if(!miQuery.getResultList().isEmpty()){
+            pedido = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(pedido);
+    }
+
+    
 
 
 }

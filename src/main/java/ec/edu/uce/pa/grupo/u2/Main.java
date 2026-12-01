@@ -24,6 +24,7 @@ public class Main implements QuarkusApplication{
     public int run(String... args) throws Exception {
         System.out.println("Quarkus creado");
 
+        //Named
 
         Optional<Pedido> pedidoByNumber = this.pedidoService.buscarPorNumeroNamed("5");
         if(pedidoByNumber.isPresent()){
@@ -35,12 +36,27 @@ public class Main implements QuarkusApplication{
 
         Optional<Pedido> pedidoByProduct = this.pedidoService.buscarPorProductoNamed("3");
         if(pedidoByProduct.isPresent()){
-            System.out.println("Pedido encontrado por número:" + pedidoByProduct.get());
+            System.out.println("Pedido encontrado por producto:" + pedidoByProduct.get());
+        }else{
+            System.out.println("Pedido no enconrtado por producto");
+        }
+
+
+        //NamedNative
+        Optional<Pedido> pedidoByNumberNative = this.pedidoService.buscarPorNumeroNamedNative("5");
+        if(pedidoByNumberNative.isPresent()){
+            System.out.println("Pedido encontrado por número:" + pedidoByNumber.get());
         }else{
             System.out.println("Pedido no enconrtado por número");
         }
 
 
+        Optional<Pedido> pedidoByProductNative = this.pedidoService.buscarPorProductoNamedNative("3");
+        if(pedidoByProductNative.isPresent()){
+            System.out.println("Pedido encontrado por producto:" + pedidoByProduct.get());
+        }else{
+            System.out.println("Pedido no enconrtado por producto");
+        }
         
 
         return 0;
