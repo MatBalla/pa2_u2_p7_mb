@@ -74,6 +74,17 @@ public class PedidoService {
         return this.pedidoRepository.readNativeProductNamedNative(producto);
     }
 
+    //Criteria Api Query
+    public Optional<Pedido> buscarPorNumeroCriteria(String numero){
+        return this.pedidoRepository.readNativeNumberCriteria(numero);
+    }
+
+    //Query dinamico
+
+    public List<Pedido> todoDinamico(String numero, String producto, Double precioMinimo){
+        return this.pedidoRepository.readNativeAllFiltros(numero, producto, precioMinimo);
+    }
+
 
 
 }

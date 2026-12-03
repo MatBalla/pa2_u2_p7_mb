@@ -22,6 +22,7 @@ import jakarta.persistence.Table;
     @NamedQuery (name="Pedido.buscarPorProducto", query="SELECT p FROM Pedido p WHERE p.producto = :producto")
 })
 
+//NamedNativeQuery
 @NamedNativeQueries ({
     @NamedNativeQuery(name = "Pedido.buscarPorNumeroNamedNative", query = "SELECT * FROM pedidos p WHERE p.pedd_numero = :numero", resultClass = Pedido.class),
     @NamedNativeQuery(name = "Pedido.buscarPorProductoNamedNative", query = "SELECT * FROM pedidos p WHERE p.pedd_producto = :producto",resultClass = Pedido.class)

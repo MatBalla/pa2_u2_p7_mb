@@ -57,6 +57,27 @@ public class Main implements QuarkusApplication{
         }else{
             System.out.println("Pedido no enconrtado por producto");
         }
+
+        //Criteria Api Query
+        Optional<Pedido> pedidoByNumberCriteria = this.pedidoService.buscarPorNumeroCriteria("5");
+        if(pedidoByNumberCriteria.isPresent()){
+            System.out.println("Criteria -> Pedido encontrado por número:" + pedidoByNumberCriteria.get());
+        }else{
+            System.out.println("Pedido no enconrtado por número");
+        }
+
+        //Query dinamico
+        List<Pedido> pedidoByNumberDinamico = this.pedidoService.todoDinamico("3", "3", null);
+        System.out.println(pedidoByNumberDinamico.toString());
+
+        //select *
+        //uno vale
+        //dos vale
+        //tres vale
+        //solo de una entidad hacer lo mismo
+
+
+
         
 
         return 0;
