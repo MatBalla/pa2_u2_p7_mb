@@ -34,6 +34,12 @@ public interface DetallePedidoRepository {
     public Optional<DetallePedido> readByLoteNamedNative(String lote);
     public Optional<DetallePedido> readByCityNamedNative(String ciudad);
 
+    //Criteria
+    public Optional<DetallePedido> readByLoteCriteria(String lote);
+
+    //Dinamico
+    public List<DetallePedido> readByLoteDinamic(String pais, String ciudad, String lote);
+
 
 
 }

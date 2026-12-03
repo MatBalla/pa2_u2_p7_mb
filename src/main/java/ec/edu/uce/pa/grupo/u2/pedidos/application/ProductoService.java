@@ -3,9 +3,8 @@ package ec.edu.uce.pa.grupo.u2.pedidos.application;
 import java.util.List;
 import java.util.Optional;
 
-import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Pedido;
+
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Producto;
-import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.PedidoRepository;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.ProductoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
@@ -70,6 +69,15 @@ public class ProductoService {
         return this.productoRepository.readByNameNamedNative(nombre);
     }
 
+    //Criteria
+    public Optional<Producto> buscarPorCajaCriteria(String caja){
+        return this.productoRepository.readyByBoxCriteria(caja);
+    }
+
+    //Dinamico
+    public List<Producto> buscarTodoDinamico(String a, String b, Double c){
+        return this.productoRepository.readyAllDinamic(a, b, c);
+    }
     
 
 

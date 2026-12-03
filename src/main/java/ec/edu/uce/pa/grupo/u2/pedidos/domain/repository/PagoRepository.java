@@ -34,4 +34,10 @@ public interface PagoRepository {
     public Optional<Pago> readByRowNamedNative(String turno);
     public Optional<Pago> readByStateNamedNative(String estado);
 
+    //Criteria
+    public Optional<Pago> readyByRowCriteria(String turno);
+
+    //Dinamico
+    public List<Pago> readyAllDinamico(String estado, Double monto, String turno);
+
 }

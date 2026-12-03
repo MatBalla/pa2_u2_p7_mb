@@ -1,5 +1,6 @@
 package ec.edu.uce.pa.grupo.u2.pedidos.infrastructure.persistence.repository;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -10,6 +11,10 @@ import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 
 //Se prgorama el CRUD, a travez de una interfaz
 @ApplicationScoped 
@@ -130,5 +135,73 @@ public class PedidoRepositoryImpl implements PedidoRepository {
         }
         return Optional.ofNullable(pedido);
     }
+
+    //Criteria Api Query o Criteria Query
+    @Override
+    public Optional<Pedido> readNativeNumberCriteria(String numeroParametro) {
+        ////RECORDAR -> CCRPT
+        //1. Crear la clase que va a construir la consulta
+        CriteriaBuilder mBuilder = this.entityManager.getCriteriaBuilder();
+        //2. Definir que me va a responder la consulta
+        CriteriaQuery<Pedido> miQuery = mBuilder.createQuery(Pedido.class);
+        //3. Deinir la tabla a la que vamos a consultar
+        Root<Pedido> entidad= miQuery.from(Pedido.class);
+        //4. Definir las condiciones de la consulta
+        //Cada condición es un predicado que puede ser and() u or()
+        ////Si no recuerdas el nombre -> Predi(C)ate: c de condicion
+        Predicate condicion = mBuilder.equal(entidad.get("numero"), numeroParametro);
+        //5. Definir el SELECT
+        miQuery.select(entidad).where(condicion);
+
+        //Lo mismo de las otras consultas
+        TypedQuery<Pedido> query = this.entityManager.createQuery(miQuery);
+        Pedido pedido = null;
+        if(!query.getResultList().isEmpty()){
+            pedido = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(pedido);
+
+    }
+
+    //Query dinamico
+    @Override
+    public List<Pedido> readNativeAllFiltros(String numero, String producto, Double precioMinimo) {
+        //RECORDAR CCRLifPT
+        //1. Crear la clase que va a construir la consulta
+        CriteriaBuilder mBuilder = this.entityManager.getCriteriaBuilder();
+        //2. Definir que me va a responder la consulta
+        CriteriaQuery<Pedido> miQuery = mBuilder.createQuery(Pedido.class);
+        //3. Deinir la tabla a la que vamos a consultar
+        Root<Pedido> entidad= miQuery.from(Pedido.class);
+
+        //Definir lista de predicados
+        List<Predicate> condiciones = new ArrayList<>();
+        
+        //numero = numero
+        if(numero!= null){
+            Predicate condicionNumero = mBuilder.equal(entidad.get("numero"), numero);
+            condiciones.add(condicionNumero);
+        }
+
+        //producto like %producto%
+        if(producto!= null){
+        Predicate condicionProducto = mBuilder.like(entidad.get("producto"),"%" +  producto+ "%");
+        condiciones.add(condicionProducto);
+        }
+
+        //precio>= precioMinimo
+        if(precioMinimo!= null){
+        Predicate condicionPrecio = mBuilder.greaterThanOrEqualTo(entidad.get("precio"), precioMinimo);
+        condiciones.add(condicionPrecio);
+        }
+
+        //5. Definir el SELECT
+        miQuery.select(entidad).where(condiciones);//
+
+        TypedQuery<Pedido> query = this.entityManager.createQuery(miQuery);
+        
+        return query.getResultList();
+    }
+
  
 }

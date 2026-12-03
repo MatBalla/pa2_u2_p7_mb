@@ -34,4 +34,10 @@ public interface ClienteRepository {
     public Optional<Cliente> readyByIdentificationNamedNative(String cedula);
     public Optional<Cliente> readyByEmailNamedNative(String correo);
 
+    //Criteria
+    public Optional<Cliente> readByIdentificationCriteria(String cedula);
+
+    //Dinamico
+    public List<Cliente> readAllDinamic(String nombre, String correo, String cedula);
+
 }

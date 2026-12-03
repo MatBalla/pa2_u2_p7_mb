@@ -38,6 +38,10 @@ public interface PedidoRepository {
     public Optional<Pedido> readNativeNumberNamedNative(String numero);
     public Optional<Pedido> readNativeProductNamedNative(String producto);
     
+    //Criteria Query
+    public Optional<Pedido> readNativeNumberCriteria(String numero);
 
+    //Query dinamico
+    public List<Pedido> readNativeAllFiltros(String numero, String producto, Double precioMinimo);
 
 }

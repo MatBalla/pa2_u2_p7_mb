@@ -1,5 +1,6 @@
 package ec.edu.uce.pa.grupo.u2.pedidos.infrastructure.persistence.repository;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -11,6 +12,10 @@ import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 
 @ApplicationScoped 
 public class ProductoRepositoryImpl implements ProductoRepository{
@@ -127,6 +132,53 @@ public class ProductoRepositoryImpl implements ProductoRepository{
             producto = query.getResultList().get(0);
         }
         return Optional.ofNullable(producto);
+    }
+
+    @Override
+    public Optional<Producto> readyByBoxCriteria(String caja) {
+        //RECORDAR -> CCRPT
+        CriteriaBuilder builder = this.entityManager.getCriteriaBuilder();
+        CriteriaQuery<Producto> quweCriteriaQuery = builder.createQuery(Producto.class);
+        Root<Producto> entidad = quweCriteriaQuery.from(Producto.class);
+        //Si no recuerdas el nombre -> Predi(C)ate: c de condicion
+        Predicate condicion = builder.equal(entidad.get("caja"), caja);
+        
+        quweCriteriaQuery.select(entidad).where(condicion);
+
+        TypedQuery<Producto> query = this.entityManager.createQuery(quweCriteriaQuery);
+        Producto producto = null;
+        if(!query.getResultList().isEmpty()){
+            producto = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(producto);
+    }
+
+    @Override
+    public List<Producto> readyAllDinamic(String nombre, String caja, Double precio) {
+        CriteriaBuilder builder = this.entityManager.getCriteriaBuilder();
+        CriteriaQuery<Producto> queryCriteria = builder.createQuery(Producto.class);
+        Root<Producto> entidad = queryCriteria.from(Producto.class);
+
+        List<Predicate> condiciones = new ArrayList<>();
+
+        if(nombre!= null){
+            Predicate condicionNombre = builder.equal(entidad.get("nombre"), nombre);
+            condiciones.add(condicionNombre);
+        }
+
+        if(caja!= null){
+            Predicate condicionCaja = builder.equal(entidad.get("caja"), caja);
+            condiciones.add(condicionCaja);
+        }
+
+        if(precio!=null){
+            Predicate condicionPrecio = builder.equal(entidad.get("precio"), precio);
+            condiciones.add(condicionPrecio);
+        }
+        queryCriteria.select(entidad).where(condiciones);
+
+        TypedQuery<Producto> query = this.entityManager.createQuery(queryCriteria);
+        return query.getResultList();
     }
 
 }

@@ -44,91 +44,76 @@ public class Main implements QuarkusApplication{
     public int run(String... args) throws Exception {
         System.out.println("Quarkus creado");
 
-
-
-        //Pedidos
 /*
-        Optional<Pedido> pedidoByNumberNative = this.pedidoService.buscarPorNumeroNamedNative("1");
-        if(pedidoByNumberNative.isPresent()){
-            System.out.println("Pedido encontrado por número:" + pedidoByNumberNative.get());
+        //Pedidos
+        //Criteria Api Query
+        Optional<Pedido> pedidoByNumberCriteria = this.pedidoService.buscarPorNumeroCriteria("1");
+        if(pedidoByNumberCriteria.isPresent()){
+            System.out.println("Criteria -> Pedido encontrado por número:" + pedidoByNumberCriteria.get());
         }else{
             System.out.println("Pedido no enconrtado por número");
         }
 
-
-        Optional<Pedido> pedidoByProductNative = this.pedidoService.buscarPorProductoNamedNative("Laptop");
-        if(pedidoByProductNative.isPresent()){
-            System.out.println("Pedido encontrado por producto:" + pedidoByNumberNative.get());
-        }else{
-            System.out.println("Pedido no enconrtado por producto");
-        }
+        //Query dinamico
+        //Select *
+        List<Pedido> pedidoByNumberDinamico = this.pedidoService.todoDinamico("2", "Play5", 1000.0);
+        System.out.println(pedidoByNumberDinamico.toString());
  */
+/*
         //Clientes
-/*
-        Optional<Cliente> clienteCedula = this.clienteService.buscarCedulaNamedNative("12");
-        if(clienteCedula.isPresent()){
-            System.out.println("Cliente encontrado por su cedula: " + clienteCedula.get());
+        //Criteria
+        Optional<Cliente> pedidoByIdentification = this.clienteService.buscarPorCedulaCriteria("12");
+        if(pedidoByIdentification.isPresent()){
+            System.out.println("Criteria -> Cliente encontrado por su cedula: " + pedidoByIdentification.get());
         }else{
-            System.out.println("Cliente no encontrado por su cedula");
+            System.out.println("Criteria -> Cliente no encontrado por su cédula");
         }
 
-        Optional<Cliente> clienteCorreo = this.clienteService.buscarCorreoNamedNative("pedro@gmail.com");
-        if(clienteCorreo.isPresent()){
-            System.out.println("Cliente encontrado por su correo: "+ clienteCedula.get());
-        }else{
-            System.out.println("Cliente no encontrado por su correo");
-        }
- */
-
+        //Dinamico
+        List<Cliente> pedidoTodoDinamico = this.clienteService.buscarTodoDinamico(null, null, null);
+        System.out.println(pedidoTodoDinamico.toString());
+*/
+/* 
         //Detalle Pedido
-/*
-        Optional<DetallePedido> detallePedidoC = this.detallePedidoService.buscarPorCiudadNamedNative("Quito");
-        if(detallePedidoC.isPresent()){
-            System.out.println("Se ha encontrado el Detalle Pedido por ciudad: "+ detallePedidoC.get());
+        Optional<DetallePedido> readyByIdentification = this.detallePedidoService.buscarPorLoteCriteria("25");
+        if(readyByIdentification.isPresent()){
+            System.out.println("Criteria -> El detalle pedido se encontró por su lote: "+ readyByIdentification.get());
         }else{
-            System.out.println("No se ha podido encontrar el Detalle Pedido por ciudad");
+            System.out.println("Criteria -> El detalle pedido no se encontró por su cedula");
         }
 
-        Optional<DetallePedido> detallePedidoL = this.detallePedidoService.buscarPorLoteNamedNative("25");
-        if(detallePedidoL.isPresent()){
-            System.out.println("El Detalle Pedido se ha encontrado por el lote: "+ detallePedidoL.get());
-        }else{
-            System.out.println("El Detalle Pedido no se ha encontrado por el lote");
-        }
+        //Dinamico
+        List<DetallePedido> readAllDinamic = this.detallePedidoService.buscarTodoDinamico(null, null, null);
+        System.out.println(readAllDinamic.toString());
 */
 
         //Pago
 /*
-        Optional<Pago> pagoT = this.pagoService.buscarPorTurnoNamedNative("100");
-        if(pagoT.isPresent()){
-            System.out.println("Se ha encontrado el Pago por turno: "+ pagoT.get());
+        Optional<Pago> readByRow = this.pagoService.buscarPorTurnoCriteria("100");
+        if(readByRow.isPresent()){
+            System.out.println("Criteria -> El pago se encontró por su turno: "+ readByRow.get());
         }else{
-            System.out.println("No se ha encontrado el Pago por turno");
+            System.out.println("Criteria -> El pedido no se encontró por su turno");
         }
 
-        Optional<Pago> pagoE = this.pagoService.buscarPorEstadoNamedNative("Pagado");
-        if(pagoE.isPresent()){
-            System.out.println("Se ha encontrado el Pago por estado: "+ pagoE.get());
-        }else{
-            System.out.println("No se ha encontrado el Pago por estado");
-        }
+        //Dinamico
+        List<Pago> readAllDinamic = this.pagoService.buscarTodoDinamico(null, null, null);
+        System.out.println(readAllDinamic.toString());
 */
 
         //Producto
-
-        Optional<Producto> productoC = this.productoService.buscarPorCajaNamedNative("20");
-        if(productoC.isPresent()){
-            System.out.println("El producto se encontro por la caja: "+ productoC.get());
+        Optional<Producto> readyByBox = this.productoService.buscarPorCajaCriteria("15");
+        if(readyByBox.isPresent()){
+            System.out.println("Criteria -> El producto se ha encontrado por la caja: " + readyByBox.get());
         }else{
-            System.out.println("El producto no se encontro por la caja");
+            System.out.println("Criteria -> El Producto no se ha encontrado por su caja");
         }
+        
+        //Dinamico
+        List<Producto> readyAllDinamic = this.productoService.buscarTodoDinamico(null, null, null);
+        System.out.println(readyAllDinamic.toString());
 
-        Optional<Producto> productoN = this.productoService.buscarPorNombreNamedNative("Vans Old");
-        if(productoN.isPresent()){
-            System.out.println("El prodcuto se ha encontrado por su nombre: "+ productoN.get());
-        }else{
-            System.out.println("El prodcuto no se ha encontrado por su nombre");
-        }
+        
  
         return 0;
     }

@@ -72,5 +72,15 @@ public class PagoService {
         return this.pagoRepository.readByStateNamedNative(estado);
     }
 
+    //Criteria
+    public Optional<Pago> buscarPorTurnoCriteria(String turno){
+        return this.pagoRepository.readyByRowCriteria(turno);
+    }
+
+    //Dinamico
+    public List<Pago> buscarTodoDinamico(String a, Double b, String c){
+        return this.pagoRepository.readyAllDinamico(a, b, c);
+    }
+
 
 }

@@ -1,5 +1,6 @@
 package ec.edu.uce.pa.grupo.u2.pedidos.infrastructure.persistence.repository;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -11,6 +12,10 @@ import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 
 @ApplicationScoped 
 public class DetallePedidoRepositoryImpl implements  DetallePedidoRepository{
@@ -129,5 +134,54 @@ public class DetallePedidoRepositoryImpl implements  DetallePedidoRepository{
         }
         return Optional.ofNullable(detallePedido);
     }
+
+    //Criteria
+
+    @Override
+    public Optional<DetallePedido> readByLoteCriteria(String lote) {
+        CriteriaBuilder builder = this.entityManager.getCriteriaBuilder();
+        CriteriaQuery<DetallePedido> queryC = builder.createQuery(DetallePedido.class);
+        Root<DetallePedido> entidad = queryC.from(DetallePedido.class);
+        Predicate condicion = builder.equal(entidad.get("lote"), lote);
+
+        queryC.select(entidad).where(condicion);
+
+        TypedQuery<DetallePedido> typedQuery = this.entityManager.createQuery(queryC);
+        DetallePedido detallePedido = null;
+        if(!typedQuery.getResultList().isEmpty()){
+            detallePedido = typedQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(detallePedido);
+    }
+
+    @Override
+    public List<DetallePedido> readByLoteDinamic(String pais, String ciudad, String lote) {
+        CriteriaBuilder builder = this.entityManager.getCriteriaBuilder();
+        CriteriaQuery<DetallePedido> queryCriteria = builder.createQuery(DetallePedido.class);
+        Root<DetallePedido> entidad = queryCriteria.from(DetallePedido.class);
+
+        List<Predicate> condiciones = new ArrayList<>();
+
+        if(pais!=null){
+            Predicate condicionPais = builder.equal(entidad.get("pais"), pais);
+            condiciones.add(condicionPais);
+        }
+
+        if(pais!=null){
+            Predicate condicionCiudad = builder.equal(entidad.get("ciudad"), ciudad);
+            condiciones.add(condicionCiudad);
+        }
+
+        if(lote!=null){
+            Predicate condicionLote = builder.equal(entidad.get("lote"), lote);
+            condiciones.add(condicionLote);
+        }
+        queryCriteria.select(entidad).where(condiciones);
+
+        TypedQuery<DetallePedido> query = this.entityManager.createQuery(queryCriteria);
+        return query.getResultList();
+    }
+
+
 
 }

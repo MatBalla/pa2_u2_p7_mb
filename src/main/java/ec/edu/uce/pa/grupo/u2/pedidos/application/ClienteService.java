@@ -71,5 +71,15 @@ public class ClienteService {
         return this.clienteRepository.readyByEmailNamedNative(correo);
     }
 
+    //Criteria
+    public Optional<Cliente> buscarPorCedulaCriteria(String cedula){
+        return this.clienteRepository.readByIdentificationCriteria(cedula);
+    }
+
+    //Dinamico
+    public List<Cliente> buscarTodoDinamico(String a, String b, String c){
+        return this.clienteRepository.readAllDinamic(a, b, c);
+    }
+
 }
 

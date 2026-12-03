@@ -1,5 +1,6 @@
 package ec.edu.uce.pa.grupo.u2.pedidos.infrastructure.persistence.repository;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -12,6 +13,10 @@ import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 
 @ApplicationScoped 
 public class ClienteRepositoryImpl implements ClienteRepository{
@@ -128,6 +133,58 @@ public class ClienteRepositoryImpl implements ClienteRepository{
                 cliente = query.getResultList().get(0);
             }
             return Optional.ofNullable(cliente);
+    }
+
+    //Criteria
+    @Override
+    public Optional<Cliente> readByIdentificationCriteria(String cedula) {
+        ////RECORDAR -> CCRPsT
+        //1
+        CriteriaBuilder mBuilder = this.entityManager.getCriteriaBuilder();
+        //2
+        CriteriaQuery<Cliente> query = mBuilder.createQuery(Cliente.class);
+        //3
+        Root<Cliente> entidad = query.from(Cliente.class);
+        //4 -> //Si no recuerdas el nombre -> Predi(C)ate: c de condicion
+        Predicate condicion = mBuilder.equal(entidad.get("cedula"), cedula);
+        //5
+        query.select(entidad).where(condicion);
+
+        TypedQuery<Cliente> typedQuery = this.entityManager.createQuery(query);
+        Cliente cliente = null;
+        if(!typedQuery.getResultList().isEmpty()){
+            cliente = typedQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(cliente);
+
+    }
+
+    @Override
+    public List<Cliente> readAllDinamic(String nombre, String correo, String cedula) {
+        ////RECORDAR CCRLifPsT
+        CriteriaBuilder builder = this.entityManager.getCriteriaBuilder();
+        CriteriaQuery<Cliente> queryCriteria = builder.createQuery(Cliente.class);
+        Root<Cliente> entidad = queryCriteria.from(Cliente.class);
+
+        List<Predicate> condiciones = new ArrayList<>();
+        
+        if(nombre!= null){
+            Predicate condicionNombre = builder.equal(entidad.get("nombre"), nombre);
+            condiciones.add(condicionNombre);
+        }
+
+        if(correo!= null){
+            Predicate condicionCorreo = builder.equal(entidad.get("correo"), correo);
+            condiciones.add(condicionCorreo);
+        }
+        if(cedula!=null){
+            Predicate condicionCedula = builder.equal(entidad.get("cedula"), cedula);
+            condiciones.add(condicionCedula);
+        }
+        queryCriteria.select(entidad).where(condiciones);
+
+        TypedQuery<Cliente> query = this.entityManager.createQuery(queryCriteria);
+        return query.getResultList();
     }
 
 }
